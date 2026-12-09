@@ -10,8 +10,8 @@ it("keeps Plex inside the shared grid and persists only the global flag", async 
   await waitFor(() => expect(within(card).getByRole("switch")).toBeEnabled());
   const grid = card.closest("ul")!;
   expect(grid).toBeTruthy();
-  // The watch-sync grid: Plex Media Server Sync, Trakt, Simkl and MDBList.
-  expect(within(grid).getAllByRole("article")).toHaveLength(4);
+  // The watch-sync grid: Plex Media Server Sync, Trakt, Simkl, MDBList and Floppy.
+  expect(within(grid).getAllByRole("article")).toHaveLength(5);
   expect(within(grid).getByRole("article", { name: /MDBList/ })).toBeInTheDocument();
   expect(
     within(card).getByText(

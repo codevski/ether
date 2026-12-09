@@ -171,10 +171,7 @@ export function ViewerAccountSync({ viewer }: { viewer: Viewer }) {
           <ViewerTrakt viewerId={id} ready={Boolean(trakt?.enabled && trakt.clientId.trim())} />
           <ViewerSimkl viewerId={id} ready={Boolean(simkl?.enabled && simkl.clientId.trim())} />
           <ViewerMDBList viewerId={id} ready={Boolean(mdblist?.enabled)} />
-          <ViewerFloppy
-            viewerId={id}
-            ready={Boolean(floppy?.enabled && floppy.baseUrl?.trim())}
-          />
+          <ViewerFloppy viewerId={id} ready={Boolean(floppy?.enabled && floppy.baseUrl?.trim())} />
         </>
       ) : null}
     </div>
