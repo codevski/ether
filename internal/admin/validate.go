@@ -11,6 +11,7 @@ import (
 
 	"github.com/braedonsaunders/ether/internal/config"
 	"github.com/braedonsaunders/ether/internal/core"
+	"github.com/braedonsaunders/ether/internal/floppy"
 	"github.com/braedonsaunders/ether/internal/frontend/kit/clientnet"
 	"github.com/braedonsaunders/ether/internal/identity"
 	"github.com/braedonsaunders/ether/internal/releasepolicy"
@@ -242,6 +243,7 @@ var configChecks = []struct {
 	{"transcode", (*validator).checkTranscodeLimits},
 	{"llm", (*validator).checkLLM},
 	{"simkl", (*validator).checkSimkl},
+	{"floppy", (*validator).checkFloppy},
 	{"trakt", (*validator).checkTrakt},
 	{"updates", (*validator).checkUpdates},
 	{"clients", (*validator).checkClients},
@@ -852,6 +854,19 @@ func (v *validator) checkLLM(cfg config.Config) {
 func (v *validator) checkSimkl(cfg config.Config) {
 	if cfg.Simkl.Enabled && strings.TrimSpace(cfg.Simkl.ClientID) == "" {
 		v.add("simkl.clientId", "is required when Simkl is enabled")
+	}
+}
+
+func (v *validator) checkFloppy(cfg config.Config) {
+	raw := strings.TrimSpace(cfg.Floppy.BaseURL)
+	if raw == "" {
+		if cfg.Floppy.Enabled {
+			v.add("floppy.baseUrl", "is required when Floppy is enabled")
+		}
+		return
+	}
+	if !floppy.ValidBaseURL(raw) {
+		v.add("floppy.baseUrl", "must be an http(s) URL without credentials")
 	}
 }
 

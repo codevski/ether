@@ -23,7 +23,7 @@ func TestOwnerReadRoutesAreClassified(t *testing.T) {
 	packages := []string{
 		".", "../admin", "../agent", "../auth", "../availability",
 		"../backup", "../calendar", "../cardigann", "../clusterconfig",
-		"../episodeorder", "../extend", "../livetv", "../markers", "../mcp", "../migrate",
+		"../episodeorder", "../extend", "../floppy", "../livetv", "../markers", "../mcp", "../migrate",
 		"../mdblist", "../notify", "../onair", "../overlays", "../plugins",
 		"../plugins/catalogue", "../plugins/remote", "../plugins/studio", "../ratings",
 		"../resolver", "../safety", "../simkl", "../stats", "../trackprefs", "../watchlist",

@@ -527,6 +527,35 @@
     }
   },
   {
+    "kind": "integration",
+    "id": "floppy",
+    "owner": "builtin",
+    "label": {
+      "source": "Floppy"
+    },
+    "hint": {
+      "source": "Send watch history to your Floppy server. Each viewer pastes their own API token."
+    },
+    "group": "watch-tracking",
+    "order": 22,
+    "meta": {
+      "category": "watch-tracking",
+      "logo": "floppy",
+      "adds": [
+        {
+          "source": "Watch history"
+        }
+      ],
+      "connect": "custom",
+      "tab": "floppy",
+      "configKey": "floppy",
+      "endpoint": "floppy",
+      "flag": "enabled",
+      "requiredField": "baseUrl",
+      "form": "floppy"
+    }
+  },
+  {
     "kind": "navItem",
     "id": "overview",
     "owner": "builtin",
@@ -1229,6 +1258,15 @@
           },
           "keywords": {
             "source": "mdblist sync history"
+          }
+        },
+        {
+          "key": "floppy",
+          "label": {
+            "source": "Floppy"
+          },
+          "keywords": {
+            "source": "floppy sync history scrobble trakt"
           }
         },
         {

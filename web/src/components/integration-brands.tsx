@@ -2,7 +2,7 @@ import postersplus from "../assets/brands/postersplus.png?no-inline";
 import xrdb from "../assets/brands/xrdb.png?no-inline";
 import betterposters from "../assets/brands/betterposters.png?no-inline";
 import rpdb from "../assets/brands/rpdb.jpg?no-inline";
-import { Plug } from "lucide-react";
+import { Plug, Save } from "lucide-react";
 import type { ReactNode } from "react";
 import { PluginIcon } from "./PluginIcon";
 import dlna from "../assets/brands/dlna.svg?no-inline";
@@ -153,6 +153,8 @@ export function IntegrationMark({ id }: { id: string }) {
   if (id === "tmdb") return <TmdbMark />;
   if (id === "trakt") return <TraktMark />;
   if (id === "simkl") return <SimklMark />;
+  // Floppy has no vendored mark; a floppy-disk glyph stands in.
+  if (id === "floppy") return <Save className="size-7" aria-hidden />;
   if (id === "plexservers") return <PlexMark />;
   const posters: Record<string, string> = { postersplus, xrdb, betterposters, rpdb };
   if (posters[id])

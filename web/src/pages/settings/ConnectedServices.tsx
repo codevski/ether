@@ -51,6 +51,7 @@ import { PosterAccounts } from "./PosterAccounts";
 import { RatingSources, type RatingSettings } from "../metadata/Ratings";
 import { SimklSettings } from "./SimklIntegration";
 import { MDBListSettings } from "./MDBListIntegration";
+import { FloppySettings } from "./FloppyIntegration";
 import { MediaServers, serverTypes, type ServerType } from "./MediaServers";
 import { PlexServersManager, PlexServersCard, usePlexServers } from "./PlexServers";
 import {
@@ -89,6 +90,7 @@ export type ServiceTab =
   | "trakt"
   | "simkl"
   | "mdblist"
+  | "floppy"
   | "plexservers"
   | "llm"
   | "opensubtitles"
@@ -112,6 +114,7 @@ const TAB_ORDER: ServiceTab[] = [
   "trakt",
   "simkl",
   "mdblist",
+  "floppy",
   "plexservers",
   "posterflow",
   "radarr",
@@ -145,6 +148,7 @@ export function integrationTabs(
     trakt: "Trakt",
     simkl: "Simkl",
     mdblist: "MDBList",
+    floppy: "Floppy",
     plexservers: t("Media servers"),
     llm: t("Language model"),
     opensubtitles: "OpenSubtitles",
@@ -173,6 +177,7 @@ interface Service {
     | "trakt"
     | "simkl"
     | "mdblist"
+    | "floppy"
     | "llm"
     | "openSubtitles"
     | "subdl"
@@ -197,7 +202,7 @@ interface Service {
   /** Why enabling must wait. The switch stays off and the setup drawer opens. */
   blockEnable?: (value: Obj) => string | null;
   /** Field the server requires before this integration may be enabled. */
-  requiredField?: "clientId" | "model";
+  requiredField?: "clientId" | "model" | "baseUrl";
 }
 
 const SERVICES: Service[] = localized(() => [
@@ -244,6 +249,20 @@ const SERVICES: Service[] = localized(() => [
     form: ({ footer, endpoints }) => (
       <MDBListSettings footer={footer} customEndpoint={endpoints?.mdblist} />
     ),
+  },
+  {
+    tab: "floppy",
+    configKey: "floppy",
+    endpoint: "floppy",
+    flag: "enabled",
+    label: "Floppy",
+    groups: [],
+    form: ({ value, onChange, errors, footer }) => (
+      <FloppySettings value={value} onChange={onChange} errors={errors} footer={footer} />
+    ),
+    blockEnable: (v) =>
+      String(v.baseUrl ?? "").trim() ? null : t("Needs the Floppy server address"),
+    requiredField: "baseUrl",
   },
   {
     tab: "llm",
@@ -455,6 +474,14 @@ function mergeSection(
       return {
         ...base,
         mdblist: { enabled: boolField(section, "enabled", base.mdblist?.enabled ?? false) },
+      };
+    case "floppy":
+      return {
+        ...base,
+        floppy: {
+          enabled: boolField(section, "enabled", base.floppy?.enabled ?? false),
+          baseUrl: textField(section, "baseUrl", base.floppy?.baseUrl ?? ""),
+        },
       };
     case "llm": {
       const builtIn = section.builtIn === true;
@@ -1860,6 +1887,18 @@ function ServiceOverview({
               </p>
             ) : null
           }
+        />
+        <IntegrationAppCard
+          identity={{ id: "floppy", name: "Floppy" }}
+          description={t(
+            "Send watch history to your Floppy server. Each viewer pastes their own API token.",
+          )}
+          status={switchStatus(
+            on("floppy"),
+            Boolean(String(saved("floppy").baseUrl ?? "").trim()),
+            t("Needs the Floppy server address"),
+          )}
+          {...controls("floppy")}
         />
         <PlexServersCard
           enabled={on("plexservers") && !!plexServers.data?.length}

@@ -65,6 +65,7 @@ type Config struct {
 	Trakt         Trakt         `json:"trakt"`
 	Simkl         Simkl         `json:"simkl"`
 	MDBList       MDBList       `json:"mdblist"`
+	Floppy        Floppy        `json:"floppy"`
 	PlexServers   PlexServers   `json:"plexServers"`
 	OpenSubtitles OpenSubtitles `json:"openSubtitles"`
 	SubDL         SubDL         `json:"subdl"`
@@ -1032,6 +1033,14 @@ type Simkl struct {
 // Preferences, so the section only carries the on/off switch.
 type MDBList struct {
 	Enabled bool `json:"enabled"`
+}
+
+// Floppy sends each viewer's completed plays to a self-hosted Floppy
+// tracker. The owner sets the server address; each viewer pastes their own
+// Floppy API token, so no app credential lives here.
+type Floppy struct {
+	Enabled bool   `json:"enabled"`
+	BaseURL string `json:"baseUrl"`
 }
 
 type Trakt struct {
