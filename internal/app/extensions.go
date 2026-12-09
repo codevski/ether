@@ -4,6 +4,7 @@ import (
 	"context"
 	"net/http"
 
+	"github.com/braedonsaunders/ether/internal/floppy"
 	"github.com/braedonsaunders/ether/internal/mdblist"
 	"github.com/braedonsaunders/ether/internal/operatorpolicy"
 	"github.com/braedonsaunders/ether/internal/simkl"
@@ -33,6 +34,7 @@ func (a *App) extensionHandlers() map[string]http.Handler {
 		}
 		return false
 	}})
+	m["floppy"] = floppy.Handler(floppy.HandlerDeps{Tokens: a.floppyTokens, Enabled: a.floppyEnabled, Viewer: a.isViewer})
 	m["mdblist"] = mdblist.Handler(mdblist.HandlerDeps{Tokens: a.mdblistTokens, Service: a.mdblistService, Enabled: func() bool { return a.cfg.Get().MDBList.Enabled }, Viewer: func(ctx context.Context, id int64) bool {
 		users, err := a.users.Users(ctx)
 		if err != nil {

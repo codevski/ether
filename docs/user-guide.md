@@ -547,7 +547,7 @@ saved console value.
   you can sign in through Plex or paste a code from [plex.tv/claim](https://plex.tv/claim).
 - **Apps › Published addresses** shows the addresses used for public links.
   An app address supplied by the environment takes precedence for that app.
-- **Integrations** contains Trakt, Simkl, OpenSubtitles, SubDL, SubSource,
+- **Integrations** contains Trakt, Simkl, Floppy, OpenSubtitles, SubDL, SubSource,
   TheIntroDB, and the language model and speech-to-text keys. Trakt and
   Simkl stay on while either app credential is set by the environment.
 - **Playback › Extras** contains the optional SkipDB key. **Sources ›
@@ -580,6 +580,21 @@ latest Simkl activity covered by an import. Reconnect the viewer if Simkl
 authorization expires or is revoked.
 
 Sync keeps existing history and skips anime episodes without a verified mapping.
+
+## Send watch history to Floppy
+
+[Floppy](https://github.com/dannyvfilms/Floppy) is a self-hosted media tracker.
+Enable Floppy under **Integrations** and enter your Floppy server's address,
+such as `http://floppy.lan:8000`. Then, under **Viewers › Sign-in & devices ›
+Connected accounts › Floppy**, paste the viewer's API token from Floppy
+**Settings › Access & Tokens**. A scoped Floppy token needs the
+`scrobble:write` scope.
+
+Ether sends each movie and episode the viewer finishes to Floppy, with the
+time it was watched. Plays queue while Floppy is unreachable and are sent
+when it comes back. Ether never removes anything from Floppy, and it does not
+import Floppy history. To bring Trakt history into Floppy, use Floppy's own
+Trakt import.
 
 ## Organise your Home
 

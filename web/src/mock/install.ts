@@ -265,6 +265,7 @@ export function installMockBackend(): void {
     c.trakt = { enabled: true, clientId: "ether-trakt", clientSecret: "[configured]" };
     c.simkl = { enabled: true, clientId: "ether-simkl", clientSecret: "[configured]" };
     c.mdblist = { enabled: true };
+    c.floppy = { enabled: true, baseUrl: "http://floppy.lan:8000" };
     c.openSubtitles = {
       enabled: true,
       apiKey: "[configured]",

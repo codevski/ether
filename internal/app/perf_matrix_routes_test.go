@@ -33,7 +33,7 @@ func matrixRouteExceptions() map[perfharness.MatrixRouteKey]string {
 		"/ether/api/cluster/node", "/ether/api/cluster/settings", "/ether/api/cluster/setup", "/ether/api/cluster/setup/",
 		"/ether/api/discovery", "/ether/api/discovery/", "/ether/api/discovery/overlays", "/ether/api/discovery/overlays/",
 		"/ether/api/discovery/ratings", "/ether/api/discovery/ratings/", "/ether/api/experience",
-		"/ether/api/extend/registry", "/ether/api/extend/registry/", "/ether/api/flows", "/ether/api/flows/",
+		"/ether/api/extend/registry", "/ether/api/extend/registry/", "/ether/api/floppy", "/ether/api/floppy/", "/ether/api/flows", "/ether/api/flows/",
 		"/ether/api/indexer-order", "/ether/api/indexer-order/", "/ether/api/indexer-sites", "/ether/api/indexer-sites/", "/ether/api/indexer-usage", "/ether/api/indexer-usage/",
 		"/ether/api/livetv", "/ether/api/livetv/", "/ether/api/markers", "/ether/api/markers/",
 		"/ether/api/mdblist", "/ether/api/mdblist/", "/ether/api/metadata", "/ether/api/metadata/",
@@ -210,6 +210,8 @@ func matrixRouteExceptions() map[perfharness.MatrixRouteKey]string {
 		"/ether/api/me/pin")
 	add("console", http.MethodPost, "requires an external MDBList account and watchlist",
 		"/ether/api/mdblist/{user}/connect", "/ether/api/mdblist/{user}/sync")
+	add("console", http.MethodPost, "requires an external Floppy server and API token",
+		"/ether/api/floppy/{user}/connect")
 	add("console", http.MethodPost, "needs a configured external Plex account and media library",
 		"/ether/api/admin/prerolls/import/pms", "/ether/api/viewers/import-plex",
 		"/ether/api/viewers/import-plex/all", "/ether/api/viewers/match-plex",

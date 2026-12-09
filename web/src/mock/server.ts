@@ -1045,6 +1045,7 @@ export function createFakeServer(opts: FakeOptions = {}) {
   const safetyPolicies = new Map<number, Record<string, unknown>>();
   const simklAccounts = new Map<number, { connected: boolean; lastSync?: string }>();
   const mdblistAccounts = new Map<number, { connected: boolean; lastSync?: string }>();
+  const floppyAccounts = new Map<number, { connected: boolean; queued: number }>();
   const traktAccounts = new Map<number, Omit<TraktStatus, "configured">>();
   const extendMock = createExtendMock();
   /** The one indexer search order (internal/app/indexer_order.go). */
@@ -8698,6 +8699,20 @@ export function createFakeServer(opts: FakeOptions = {}) {
       if (seg[2] === "disconnect" && method === "POST") {
         mdblistAccounts.delete(id);
         return json({ ok: true });
+      }
+    }
+    // One viewer's Floppy account (Viewer › Sign-in & devices).
+    if (seg[0] === "floppy" && seg[1] && /^\d+$/.test(seg[1])) {
+      const id = Number(seg[1]);
+      const cur = floppyAccounts.get(id) ?? { connected: false, queued: 0 };
+      if (seg[2] === "status" && method === "GET") return json(cur);
+      if (seg[2] === "connect" && method === "POST") {
+        floppyAccounts.set(id, { connected: true, queued: 0 });
+        return json({ connected: true });
+      }
+      if (seg[2] === "disconnect" && method === "POST") {
+        floppyAccounts.delete(id);
+        return json({ connected: false });
       }
     }
     if (seg[0] === "users" && seg[1] && (method === "PATCH" || method === "PUT")) {

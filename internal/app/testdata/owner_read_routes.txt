@@ -186,6 +186,7 @@ app/extensions.go extensionHandlers mount "cache" | mount
 app/extensions.go extensionHandlers mount "calendar" | mount
 app/extensions.go extensionHandlers mount "cluster" | mount
 app/extensions.go extensionHandlers mount "experience" | mount
+app/extensions.go extensionHandlers mount "floppy" | mount
 app/extensions.go extensionHandlers mount "indexer-order" | mount
 app/extensions.go extensionHandlers mount "indexer-sites" | mount
 app/extensions.go extensionHandlers mount "indexer-usage" | mount
@@ -284,6 +285,7 @@ clusterconfig/handler.go Handler GET /settings | read
 episodeorder/http.go Router GET /shows/{show}/groups | read
 episodeorder/http.go Router GET /shows/{show}/release-numbering | read
 episodeorder/http.go Router GET /shows/{show}/users/{user} | read
+floppy/handler.go Handler GET /{user}/status | read
 livetv/dvr_http.go dvrRoutes GET /dvr | read
 livetv/dvr_http.go dvrRoutes GET /dvr/jobs | read
 livetv/dvr_http.go dvrRoutes GET /dvr/jobs/{id} | read

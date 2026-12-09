@@ -13,6 +13,7 @@ import (
 	"github.com/braedonsaunders/ether/internal/core"
 	"github.com/braedonsaunders/ether/internal/experience"
 	"github.com/braedonsaunders/ether/internal/favorites"
+	"github.com/braedonsaunders/ether/internal/floppy"
 	"github.com/braedonsaunders/ether/internal/frontend/kit/plextimeline"
 	"github.com/braedonsaunders/ether/internal/llm"
 	"github.com/braedonsaunders/ether/internal/mdblist"
@@ -135,6 +136,18 @@ func (a *App) buildPersonalization(ctx context.Context, cfg config.Config) error
 		}
 	})
 	a.closers = append(a.closers, unsubMDBList)
+	a.floppyTokens = &floppy.TokenStore{DB: a.db, Sealer: a.cfg}
+	unsubFloppy := a.state.Subscribe(func(ev state.Event) {
+		if !a.floppyEnabled() {
+			return
+		}
+		ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
+		defer cancel()
+		if err := floppy.Enqueue(ctx, a.db, ev); err != nil {
+			a.log.Warn("floppy: enqueue failed", "err", err)
+		}
+	})
+	a.closers = append(a.closers, unsubFloppy)
 	a.closers = append(a.closers, a.trakt.Close)
 	a.llmHealth.SetConfig(cfg.LLM)
 	a.llm = llm.New(llm.ServiceOptions{

@@ -317,6 +317,7 @@ function resolveBuiltinSubparts(
         trakt: () => "Trakt",
         simkl: () => "Simkl",
         mdblist: () => "MDBList",
+        floppy: () => "Floppy",
         plexservers: () => t("Media servers"),
         llm: () => t("Language model"),
         opensubtitles: () => "OpenSubtitles",

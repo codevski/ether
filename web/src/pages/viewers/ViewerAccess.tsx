@@ -34,6 +34,7 @@ import { FromPlexDefaults } from "./FromPlexDefaults";
 import { ViewerLiveTVAccess } from "./sections/ViewerLiveTV";
 import { ViewerSimkl } from "./sections/ViewerSimkl";
 import { ViewerMDBList } from "./sections/ViewerMDBList";
+import { ViewerFloppy } from "./sections/ViewerFloppy";
 import { ViewerTrakt } from "./sections/ViewerTrakt";
 import { KID_PRESETS, ListText, normalizePolicy, type SafetyPolicy } from "./shared";
 import { librariesApi } from "../libraries/api";
@@ -153,7 +154,7 @@ function ViewerLibraries({
 
 /**
  * Connected watch-history accounts for one viewer (Sign-in & devices › Connected accounts):
- * Plex account sync, Plex Media Server mappings, Trakt, Simkl and MDBList.
+ * Plex account sync, Plex Media Server mappings, Trakt, Simkl, MDBList and Floppy.
  */
 export function ViewerAccountSync({ viewer }: { viewer: Viewer }) {
   const id = viewer.id;
@@ -161,6 +162,7 @@ export function ViewerAccountSync({ viewer }: { viewer: Viewer }) {
   const trakt = config.data?.trakt;
   const simkl = config.data?.simkl;
   const mdblist = config.data?.mdblist;
+  const floppy = config.data?.floppy;
   return (
     <div className="space-y-6">
       <PlexWatchSync viewerId={id} plexId={viewer.plexId} />
@@ -169,6 +171,10 @@ export function ViewerAccountSync({ viewer }: { viewer: Viewer }) {
           <ViewerTrakt viewerId={id} ready={Boolean(trakt?.enabled && trakt.clientId.trim())} />
           <ViewerSimkl viewerId={id} ready={Boolean(simkl?.enabled && simkl.clientId.trim())} />
           <ViewerMDBList viewerId={id} ready={Boolean(mdblist?.enabled)} />
+          <ViewerFloppy
+            viewerId={id}
+            ready={Boolean(floppy?.enabled && floppy.baseUrl?.trim())}
+          />
         </>
       ) : null}
     </div>

@@ -182,6 +182,7 @@ func consolePages() []consolePage {
 				section("trakt", T("Trakt"), T("sync history")),
 				section("simkl", T("Simkl"), T("simkl sync history")),
 				section("mdblist", T("MDBList"), T("mdblist sync history")),
+				section("floppy", T("Floppy"), T("floppy sync history scrobble trakt")),
 				section("llm", T("Language model"), T("llm ollama openai recaps search")),
 				// Every subtitle provider (accounts, plugins, Stremio add-ons)
 				// is one group of cards on the overview; the href is the
@@ -329,6 +330,14 @@ func consoleIntegrations() []extend.Descriptor {
 				Category: "watch-tracking", Logo: "mdblist", Connect: "custom", Form: "mdblist",
 				Tab: "mdblist", ConfigKey: "mdblist", Endpoint: "mdblist",
 				Flag: "enabled",
+				Adds: []extend.Text{T("Watch history")},
+			}},
+		{id: "floppy", label: T("Floppy"), order: 22,
+			hint: T("Send watch history to your Floppy server. Each viewer pastes their own API token."),
+			meta: extend.IntegrationMeta{
+				Category: "watch-tracking", Logo: "floppy", Connect: "custom", Form: "floppy",
+				Tab: "floppy", ConfigKey: "floppy", Endpoint: "floppy",
+				Flag: "enabled", RequiredField: "baseUrl",
 				Adds: []extend.Text{T("Watch history")},
 			}},
 		{id: "ratings", label: T("OMDb and MDBList"), order: 90,

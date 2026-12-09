@@ -13,7 +13,7 @@ func TestConsoleConfigSections(t *testing.T) {
 	// endpoint use putConfig and deliberately do not expand this allowlist.
 	sections := []string{
 		"availability", "cache", "catalog", "clientIdentity", "clients",
-		"debrid", "indexerSites", "indexers", "livetv", "llm", "markers",
+		"debrid", "floppy", "indexerSites", "indexers", "livetv", "llm", "markers",
 		"mdblist", "opensubtitles", "outbound", "plex", "plexservers",
 		"quality", "remuxdb", "resolver", "server", "simkl", "spike", "subdl",
 		"subsource", "telemetry", "trakt", "transcode", "updates", "usenet",

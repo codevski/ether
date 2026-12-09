@@ -33,7 +33,7 @@ var Catalog = []Group{
 		Routes: []string{"/libraries", "/collections", "/metadata", "/recommendations", "/calendar"}},
 	{Key: "sources", Permissions: []string{"sources.view", "sources.manage"},
 		Segments: []string{"sources", "releases", "indexer", "indexer-order", "indexer-sites", "indexer-usage", "cache", "debrid",
-			"stream-preferences", "mdblist", "simkl", "arr-integrations", "pins", "blocklist", "quality-import"},
+			"stream-preferences", "mdblist", "floppy", "simkl", "arr-integrations", "pins", "blocklist", "quality-import"},
 		Routes: []string{"/sources", "/releases", "/cache"}},
 	{Key: "livetv", Permissions: []string{"livetv.view", "livetv.manage"},
 		Segments: []string{"livetv", "guide", "channels", "programme"},
@@ -63,7 +63,7 @@ const (
 
 // These areas can expose credentials or change how the server authenticates,
 // executes code, or stores data.
-var ownerAreas = strings.Fields("auth me setup identities password owner config test outbound maintenance updates backups restore cluster migration adoption plugins-setup plugin-tests flows agent mcp llm proposals actions arr-integrations debrid mdblist simkl support traces notifications web-player auth-lockouts owner-api console-credentials addon-relay invite access indexer-sites sources credentials plex-auth owner-tokens")
+var ownerAreas = strings.Fields("auth me setup identities password owner config test outbound maintenance updates backups restore cluster migration adoption plugins-setup plugin-tests flows agent mcp llm proposals actions arr-integrations debrid mdblist floppy simkl support traces notifications web-player auth-lockouts owner-api console-credentials addon-relay invite access indexer-sites sources credentials plex-auth owner-tokens")
 
 var readPosts = map[string]bool{
 	"/api/collections/list":                          true,

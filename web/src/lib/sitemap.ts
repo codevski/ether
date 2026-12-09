@@ -402,6 +402,12 @@ const PAGES = localized<PageDef[]>(() => [
         keywords: searchTerms(msg("mdblist sync history")),
       },
       {
+        key: "floppy",
+        href: "/services/overview#floppy",
+        title: "Floppy",
+        keywords: searchTerms(msg("floppy sync history scrobble trakt")),
+      },
+      {
         key: "llm",
         href: "/services/overview#llm",
         title: t("Language model"),

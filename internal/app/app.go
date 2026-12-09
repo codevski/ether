@@ -36,6 +36,7 @@ import (
 	"github.com/braedonsaunders/ether/internal/experience"
 	"github.com/braedonsaunders/ether/internal/extras"
 	"github.com/braedonsaunders/ether/internal/favorites"
+	"github.com/braedonsaunders/ether/internal/floppy"
 	"github.com/braedonsaunders/ether/internal/flows"
 	"github.com/braedonsaunders/ether/internal/frontend"
 	"github.com/braedonsaunders/ether/internal/frontend/kit/plextimeline"
@@ -274,6 +275,7 @@ type App struct {
 	trakt               *trakt.Client
 	simklDevice         *simkl.DeviceManager
 	mdblistTokens       *mdblist.TokenStore
+	floppyTokens        *floppy.TokenStore
 	llm                 *llm.Service
 	llmHealth           llm.HealthTracker
 	recommend           *recommend.Recommender
@@ -1078,6 +1080,11 @@ func (a *App) Run(ctx context.Context) error {
 	background.start(func() {
 		a.cluster.RunAsLeader(ctx, "mdblist delivery", func(ctx context.Context) {
 			mdblist.RunDelivery(ctx, a.mdblistService, func() bool { return a.cfg.Get().MDBList.Enabled }, a.log.With("component", "mdblist"))
+		})
+	})
+	background.start(func() {
+		a.cluster.RunAsLeader(ctx, "floppy delivery", func(ctx context.Context) {
+			floppy.RunDelivery(ctx, a.floppyService, a.floppyEnabled, a.log.With("component", "floppy"))
 		})
 	})
 	background.start(func() { a.load.Run(ctx) })
